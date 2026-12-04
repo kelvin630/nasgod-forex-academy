@@ -1,0 +1,6 @@
+{
+  "name": "NASGOD Forex Academy",
+  "description": "Pure Price Action Forex & Index Trading Education, Gemini AI Chart Analysis, 1-on-1 Mentorship, E8 Markets Propfirm Guide, and Trading Calculators by NASGOD.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

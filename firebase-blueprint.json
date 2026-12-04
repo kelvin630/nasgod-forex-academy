@@ -1,0 +1,241 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Learner account profile, progress tracking, XP points, rank, and quiz scores.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Firebase Authentication user UID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Display name of the learner."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "User email address."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional phone number."
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Learner country."
+        },
+        "rank": {
+          "type": "string",
+          "enum": ["Rookie", "Chart Reader", "Price Action Student", "NASGOD Certified"],
+          "description": "Current academy progression rank."
+        },
+        "xpPoints": {
+          "type": "integer",
+          "description": "Accumulated learning XP points."
+        },
+        "completedLessons": {
+          "type": "array",
+          "description": "Bounded array of completed lesson IDs (max 50)."
+        },
+        "quizScores": {
+          "type": "object",
+          "description": "Map of module IDs to percentage quiz scores."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": ["uid", "name", "email", "rank", "xpPoints", "completedLessons", "quizScores", "createdAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Structured Beginner Course lesson with real-world example and quiz metadata.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "moduleNumber": {
+          "type": "integer"
+        },
+        "moduleTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "lessonNumber": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "realWorldAnalogy": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "xpReward": {
+          "type": "integer"
+        },
+        "estimatedMinutes": {
+          "type": "integer"
+        }
+      },
+      "required": ["id", "moduleNumber", "moduleTitle", "lessonNumber", "title", "summary", "realWorldAnalogy", "content", "xpReward", "estimatedMinutes"]
+    },
+    "MentorshipBooking": {
+      "title": "MentorshipBooking",
+      "description": "Verified $300 Advance Market Analysis, Lessons & 1-on-1 Mentorship booking and official receipt.",
+      "type": "object",
+      "properties": {
+        "receiptId": {
+          "type": "string",
+          "pattern": "^NASGOD-[0-9]{4}-[A-Z0-9]{4,8}$",
+          "maxLength": 32
+        },
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "telegramOrWhatsapp": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "experienceLevel": {
+          "type": "string",
+          "enum": ["Complete Beginner", "Intermediate"]
+        },
+        "preferredSchedule": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["MOMO", "Card"]
+        },
+        "paymentDetailsSummary": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "amountUSD": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Verified"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["receiptId", "uid", "fullName", "email", "phone", "telegramOrWhatsapp", "country", "experienceLevel", "preferredSchedule", "paymentMethod", "paymentDetailsSummary", "amountUSD", "status", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Public verified student or trader review for NASGOD Forex Academy and E8 Markets.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "authorCountry": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "category": {
+          "type": "string",
+          "enum": ["1-on-1 Mentorship", "Beginner Course", "E8 Propfirm"]
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200
+        },
+        "verifiedStudent": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "authorName", "authorCountry", "category", "rating", "title", "comment", "verifiedStudent", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile containing PII and course progression."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Public structured Beginner Course curriculum lessons."
+    },
+    "/mentorship_bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/MentorshipBooking" },
+      "description": "Private verified $300 Advance Market Analysis & 1-on-1 mentorship bookings and official receipts."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Public student and trader reviews without PII."
+    }
+  }
+}

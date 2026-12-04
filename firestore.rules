@@ -1,0 +1,192 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'iamkelvinamissah@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'name', 'email', 'rank', 'xpPoints', 'completedLessons', 'quizScores', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'name', 'email', 'phone', 'country', 'rank', 'xpPoints', 'completedLessons', 'quizScores', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 40)) &&
+        (!('country' in data) || (data.country is string && data.country.size() <= 80)) &&
+        data.rank is string && data.rank in ['Rookie', 'Chart Reader', 'Price Action Student', 'NASGOD Certified'] &&
+        data.xpPoints is int && data.xpPoints >= 0 && data.xpPoints <= 100000 &&
+        data.completedLessons is list && data.completedLessons.size() <= 50 &&
+        (data.completedLessons.size() == 0 || (data.completedLessons[0] is string && data.completedLessons[0].size() <= 64)) &&
+        data.quizScores is map && data.quizScores.keys().size() <= 20 &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidLesson(data) {
+      return data.keys().hasAll(['id', 'moduleNumber', 'moduleTitle', 'lessonNumber', 'title', 'summary', 'realWorldAnalogy', 'content', 'xpReward', 'estimatedMinutes']) &&
+        data.keys().hasOnly(['id', 'moduleNumber', 'moduleTitle', 'lessonNumber', 'title', 'summary', 'realWorldAnalogy', 'content', 'xpReward', 'estimatedMinutes']) &&
+        isValidId(data.id) &&
+        data.moduleNumber is int && data.moduleNumber >= 1 && data.moduleNumber <= 20 &&
+        data.moduleTitle is string && data.moduleTitle.size() >= 1 && data.moduleTitle.size() <= 120 &&
+        data.lessonNumber is int && data.lessonNumber >= 1 && data.lessonNumber <= 50 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 400 &&
+        data.realWorldAnalogy is string && data.realWorldAnalogy.size() >= 1 && data.realWorldAnalogy.size() <= 1500 &&
+        data.content is string && data.content.size() >= 1 && data.content.size() <= 8000 &&
+        data.xpReward is int && data.xpReward >= 10 && data.xpReward <= 1000 &&
+        data.estimatedMinutes is int && data.estimatedMinutes >= 1 && data.estimatedMinutes <= 120;
+    }
+
+    function isValidMentorshipBooking(data) {
+      return data.keys().hasAll([
+          'receiptId', 'uid', 'fullName', 'email', 'phone', 'telegramOrWhatsapp',
+          'country', 'experienceLevel', 'preferredSchedule', 'paymentMethod',
+          'paymentDetailsSummary', 'amountUSD', 'status', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'receiptId', 'uid', 'fullName', 'email', 'phone', 'telegramOrWhatsapp',
+          'country', 'experienceLevel', 'preferredSchedule', 'paymentMethod',
+          'paymentDetailsSummary', 'amountUSD', 'status', 'createdAt'
+        ]) &&
+        data.receiptId is string && data.receiptId.size() <= 32 && data.receiptId.matches('^NASGOD-[0-9]{4}-[A-Z0-9]{4,8}$') &&
+        isValidId(data.uid) &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 40 &&
+        data.telegramOrWhatsapp is string && data.telegramOrWhatsapp.size() >= 2 && data.telegramOrWhatsapp.size() <= 80 &&
+        data.country is string && data.country.size() >= 2 && data.country.size() <= 80 &&
+        data.experienceLevel is string && data.experienceLevel in ['Complete Beginner', 'Intermediate'] &&
+        data.preferredSchedule is string && data.preferredSchedule.size() >= 2 && data.preferredSchedule.size() <= 200 &&
+        data.paymentMethod is string && data.paymentMethod in ['MOMO', 'Card'] &&
+        data.paymentDetailsSummary is string && data.paymentDetailsSummary.size() >= 2 && data.paymentDetailsSummary.size() <= 160 &&
+        data.amountUSD is int && data.amountUSD in [300, 350] &&
+        data.status is string && data.status == 'Verified' &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['uid', 'authorName', 'authorCountry', 'category', 'rating', 'title', 'comment', 'verifiedStudent', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'authorName', 'authorCountry', 'category', 'rating', 'title', 'comment', 'verifiedStudent', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 80 &&
+        data.authorCountry is string && data.authorCountry.size() >= 2 && data.authorCountry.size() <= 60 &&
+        data.category is string && data.category in ['1-on-1 Mentorship', 'Beginner Course', 'E8 Propfirm'] &&
+        data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 120 &&
+        data.comment is string && data.comment.size() >= 10 && data.comment.size() <= 1200 &&
+        data.verifiedStudent is bool &&
+        data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. Users (PII isolated to Owner or Admin)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) &&
+        isVerifiedUser() &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(userId) &&
+        isVerifiedUser() &&
+        isValidUserProfile(incoming()) && (
+          isAdmin() || (
+            isOwner(userId) &&
+            incoming().uid == existing().uid &&
+            incoming().createdAt == existing().createdAt &&
+            incoming().updatedAt == request.time &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'phone', 'country', 'rank', 'xpPoints', 'completedLessons', 'quizScores', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // 2. Lessons (Public curriculum, Admin-only writes)
+    match /lessons/{lessonId} {
+      allow get: if isValidId(lessonId);
+      allow list: if true;
+      allow create: if isValidId(lessonId) && isAdmin() && isValidLesson(incoming());
+      allow update: if isValidId(lessonId) && isAdmin() && isValidLesson(incoming());
+      allow delete: if isValidId(lessonId) && isAdmin();
+    }
+
+    // 3. Mentorship Bookings (PII + Terminal Verified Payment Receipt)
+    match /mentorship_bookings/{bookingId} {
+      allow get: if isValidId(bookingId) && isSignedIn() && (existing().uid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isValidId(bookingId) &&
+        isVerifiedUser() &&
+        isValidMentorshipBooking(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(bookingId) &&
+        isAdmin() &&
+        isValidMentorshipBooking(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(bookingId) && isAdmin();
+    }
+
+    // 4. Reviews (Public non-PII reviews)
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId);
+      allow list: if true;
+      allow create: if isValidId(reviewId) &&
+        isVerifiedUser() &&
+        isValidReview(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(reviewId) &&
+        isAdmin() &&
+        isValidReview(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(reviewId) && isSignedIn() && (existing().uid == request.auth.uid || isAdmin());
+    }
+
+    // 5. Admins lookup (strictly locked)
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isOwner(adminId);
+      allow list, create, update, delete: if false;
+    }
+  }
+}
