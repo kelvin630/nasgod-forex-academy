@@ -1563,20 +1563,12 @@ export function BeginnerCourse({ initialLessonId, onNavigate }: BeginnerCoursePr
             })}
           </div>
 
-          {/* Google AdSense Sidebar Placements */}
+          {/* Google AdSense Sidebar Placement */}
           <AdSenseSlot
             slotId="7450953794"
             format="auto"
             label="fx_kelvin"
           />
-
-          <div className="hidden lg:block">
-            <AdSenseSlot
-              slotId="7450953794"
-              format="rectangle"
-              label="fx_kelvin"
-            />
-          </div>
         </aside>
 
         {/* Right Lesson, Paywall, or Quiz Workspace */}
@@ -1745,7 +1737,7 @@ export function BeginnerCourse({ initialLessonId, onNavigate }: BeginnerCoursePr
                 {activeLesson.summary}
               </p>
 
-              {/* Real-World Analogy Box (Clean all-around border, no thick left bar) */}
+              {/* Real-World Analogy Box */}
               <div className="bg-[#F8FAFC] border border-slate-200 rounded-xl p-5 space-y-2">
                 <div className="flex items-center gap-2 text-xs font-bold text-[#0077B6]">
                   <Lightbulb className="w-4 h-4" />

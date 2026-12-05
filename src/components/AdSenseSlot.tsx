@@ -19,18 +19,38 @@ export function AdSenseSlot({
   label = 'fx_kelvin',
   className = '',
 }: AdSenseSlotProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const pushedRef = useRef(false);
 
   useEffect(() => {
     if (pushedRef.current) return;
-    pushedRef.current = true;
-    try {
-      if (typeof window !== 'undefined') {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
+
+    const tryPushAd = () => {
+      const el = containerRef.current;
+      if (!el || pushedRef.current) return false;
+
+      if (el.offsetWidth === 0 || el.offsetParent === null) {
+        return false;
       }
-    } catch {
-      // AdSense script blocked or inactive in local preview
-    }
+
+      pushedRef.current = true;
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch {
+        // AdSense script blocked or still initializing
+      }
+      return true;
+    };
+
+    if (tryPushAd()) return;
+
+    const timer = window.setTimeout(tryPushAd, 350);
+    window.addEventListener('resize', tryPushAd);
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('resize', tryPushAd);
+    };
   }, [slotId]);
 
   return (
@@ -42,11 +62,14 @@ export function AdSenseSlot({
         <span>Advertisement</span>
         <span className="font-mono">{label}</span>
       </div>
-      <div className="min-h-[90px] w-full overflow-hidden rounded-lg bg-white">
+      <div
+        ref={containerRef}
+        className="min-h-[90px] w-full overflow-hidden rounded-lg bg-white"
+      >
         {/* fx_kelvin */}
         <ins
           className="adsbygoogle"
-          style={{ display: 'block' }}
+          style={{ display: 'block', width: '100%' }}
           data-ad-client="ca-pub-2595996674961078"
           data-ad-slot={slotId}
           data-ad-format={format}
