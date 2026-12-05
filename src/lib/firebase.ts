@@ -20,20 +20,26 @@ import firebaseConfig from '../../firebase-applet-config.json';
 
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 
+const rawDatabaseId = (firebaseConfig as { firestoreDatabaseId?: string })
+  .firestoreDatabaseId;
+const databaseId =
+  rawDatabaseId && rawDatabaseId !== '(default)' ? rawDatabaseId : undefined;
+
+const firestoreSettings = {
+  experimentalForceLongPolling: true,
+  useFetchStreams: true,
+} as FirestoreSettings;
+
 export const db = (() => {
   try {
-    return initializeFirestore(
-      app,
-      {
-        experimentalForceLongPolling: true,
-        useFetchStreams: true,
-      } as FirestoreSettings,
-      firebaseConfig.firestoreDatabaseId
-    );
+    return databaseId
+      ? initializeFirestore(app, firestoreSettings, databaseId)
+      : initializeFirestore(app, firestoreSettings);
   } catch {
-    return getFirestore(app, firebaseConfig.firestoreDatabaseId);
+    return databaseId ? getFirestore(app, databaseId) : getFirestore(app);
   }
 })();
+
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
