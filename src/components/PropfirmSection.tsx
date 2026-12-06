@@ -13,7 +13,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import propfirmFundedBlueprintImg from '../assets/images/propfirm_funded_blueprint_1796387036117.jpg';
-import { AdSenseSlot } from './AdSenseSlot';
 import { ScrollReveal, StaggerGrid, StaggerItem } from './MotionPrimitives';
 import { LotSizeCalculatorCard } from './CalculatorSection';
 import {
@@ -179,8 +178,7 @@ export function PropfirmSection() {
       </ScrollReveal>
 
       {/* Comprehensive E8 Markets Review */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <ScrollReveal className="lg:col-span-8 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
+      <ScrollReveal className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
           <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-200">
             <div>
               <h2 className="text-2xl font-extrabold text-[#0A0A0A]">
@@ -267,17 +265,7 @@ export function PropfirmSection() {
               1. Trade 0.5% risk until you build a +2% profit cushion above starting balance, then move to 1.0%. 2. Focus exclusively on 1–2 instruments (such as XAU/USD or EUR/USD) during London/NY overlap. 3. Stop trading for the day after 1 winning 1:3 R:R trade or 2 consecutive losses.
             </p>
           </div>
-        </ScrollReveal>
-
-        {/* Right Sidebar with AdSense */}
-        <ScrollReveal delay={0.1} className="lg:col-span-4 space-y-6">
-          <AdSenseSlot
-            slotId="7450953794"
-            format="auto"
-            label="fx_kelvin"
-          />
-        </ScrollReveal>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

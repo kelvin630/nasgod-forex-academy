@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Calculator, TrendingUp, TrendingDown } from 'lucide-react';
-import { AdSenseSlot } from './AdSenseSlot';
 import { ScrollReveal } from './MotionPrimitives';
 
 type InstrumentKey =
@@ -303,15 +302,6 @@ export function CalculatorSection() {
       {/* Calculator 1: Lot Size Calculator */}
       <ScrollReveal delay={0.05}>
         <LotSizeCalculatorCard title="1. Lot Size Calculator" />
-      </ScrollReveal>
-
-      {/* Google AdSense Placement Between Calculator Tools */}
-      <ScrollReveal>
-        <AdSenseSlot
-          slotId="7450953794"
-          format="auto"
-          label="fx_kelvin"
-        />
       </ScrollReveal>
 
       {/* Calculator 2: Pips & Points Value Calculator */}

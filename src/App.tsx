@@ -15,7 +15,6 @@ import { ReviewsSection } from './components/ReviewsSection';
 import { ContactSection } from './components/ContactSection';
 import { PlatformSetupSection } from './components/PlatformSetupSection';
 import { Footer } from './components/Footer';
-import { AdSenseSlot } from './components/AdSenseSlot';
 import { ScrollProgressBar, EASE_EXPO } from './components/MotionPrimitives';
 import { NavTab } from './types/academy';
 
@@ -62,16 +61,6 @@ function AcademyApp() {
       <ScrollProgressBar />
       <Navbar activeTab={activeTab} onSelectTab={(tab) => handleNavigate(tab)} />
 
-      {/* Top Inline Ad Banner */}
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-        <AdSenseSlot
-          key={`${activeTab}-top`}
-          slotId="7450953794"
-          format="horizontal"
-          label="fx_kelvin"
-        />
-      </div>
-
       <main className="flex-1 overflow-x-clip">
         <AnimatePresence mode="wait">
           <motion.div
@@ -109,32 +98,6 @@ function AcademyApp() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Bottom Inline Ad Section (Full-Width Banner + 2-Column Ad Grid) */}
-        <section
-          aria-label="Sponsored Advertisements"
-          className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-4"
-        >
-          <AdSenseSlot
-            key={`${activeTab}-bottom-wide`}
-            slotId="7450953794"
-            format="auto"
-            label="fx_kelvin"
-          />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <AdSenseSlot
-              key={`${activeTab}-bottom-left`}
-              slotId="7450953794"
-              format="rectangle"
-              label="fx_kelvin"
-            />
-            <AdSenseSlot
-              key={`${activeTab}-bottom-right`}
-              slotId="7450953794"
-              format="rectangle"
-              label="fx_kelvin"
-            />
-          </div>
-        </section>
       </main>
 
       <Footer onNavigate={(tab) => handleNavigate(tab)} />

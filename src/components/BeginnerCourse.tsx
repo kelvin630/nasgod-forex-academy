@@ -55,7 +55,6 @@ import {
 } from '../data/platformGuides';
 import { useAuth } from '../context/AuthContext';
 import { LessonItem, NavTab } from '../types/academy';
-import { AdSenseSlot } from './AdSenseSlot';
 import { CourseCertificate } from './CourseCertificate';
 import {
   EASE_EXPO,
@@ -1398,15 +1397,6 @@ export function BeginnerCourse({ initialLessonId, onNavigate }: BeginnerCoursePr
         )}
       </div>
 
-      {/* Inline Banner Ad Between Course Header & Main Workspace */}
-      <div className="mb-8">
-        <AdSenseSlot
-          slotId="7450953794"
-          format="horizontal"
-          label="fx_kelvin"
-        />
-      </div>
-
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Collapsible Sidebar */}
         <aside className="lg:col-span-4 space-y-5">
@@ -1563,12 +1553,6 @@ export function BeginnerCourse({ initialLessonId, onNavigate }: BeginnerCoursePr
             })}
           </div>
 
-          {/* Google AdSense Sidebar Placement */}
-          <AdSenseSlot
-            slotId="7450953794"
-            format="auto"
-            label="fx_kelvin"
-          />
         </aside>
 
         {/* Right Lesson, Paywall, or Quiz Workspace */}
@@ -1751,14 +1735,6 @@ export function BeginnerCourse({ initialLessonId, onNavigate }: BeginnerCoursePr
               {/* Interactive SVG Diagram & Platform Setup Widgets */}
               <LessonDiagram visualType={activeLesson.visualType} onNavigate={onNavigate} />
 
-              {/* Mid-Lesson Inline Ad Banner */}
-              <AdSenseSlot
-                key={`${activeLesson.id}-mid-ad`}
-                slotId="7450953794"
-                format="auto"
-                label="fx_kelvin"
-              />
-
               {/* Core Prose */}
               <div className="space-y-4">
                 {activeLesson.content.map((para, idx) => (
@@ -1780,14 +1756,6 @@ export function BeginnerCourse({ initialLessonId, onNavigate }: BeginnerCoursePr
                   ))}
                 </ul>
               </div>
-
-              {/* End-of-Lesson Inline Ad Banner */}
-              <AdSenseSlot
-                key={`${activeLesson.id}-bottom-ad`}
-                slotId="7450953794"
-                format="horizontal"
-                label="fx_kelvin"
-              />
 
               {/* Action Footer */}
               <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -2044,14 +2012,6 @@ export function BeginnerCourse({ initialLessonId, onNavigate }: BeginnerCoursePr
                   );
                 })}
               </div>
-
-              {/* Quiz Inline Ad Banner */}
-              <AdSenseSlot
-                key={`${quizModule.id}-quiz-ad`}
-                slotId="7450953794"
-                format="auto"
-                label="fx_kelvin"
-              />
 
               {!quizSubmitted && (
                 <button

@@ -13,7 +13,6 @@ import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { useAuth } from '../context/AuthContext';
 import { ReviewItem } from '../types/academy';
 import { SEED_REVIEWS } from '../data/seedReviews';
-import { AdSenseSlot } from './AdSenseSlot';
 import {
   EASE_EXPO,
   ScaleProgressBar,
@@ -263,7 +262,7 @@ export function ReviewsSection() {
           </StaggerGrid>
         </div>
 
-        {/* Right: Write a Review Form + AdSense */}
+        {/* Right: Write a Review Form */}
         <ScrollReveal delay={0.1} className="lg:col-span-4 space-y-6">
           <form
             onSubmit={handleSubmitReview}
@@ -388,11 +387,6 @@ export function ReviewsSection() {
             </button>
           </form>
 
-          <AdSenseSlot
-            slotId="7450953794"
-            format="auto"
-            label="fx_kelvin"
-          />
         </ScrollReveal>
       </div>
     </section>

@@ -17,7 +17,6 @@ import tradingviewChartImg from '../assets/images/tradingview_clean_chart_179638
 import { NavTab } from '../types/academy';
 import { COURSE_MODULES, NASGOD_LOGO_URL, TOTAL_LESSONS_COUNT } from '../data/curriculum';
 import { useAuth } from '../context/AuthContext';
-import { AdSenseSlot } from './AdSenseSlot';
 import {
   EASE_EXPO,
   ParallaxFloat,
@@ -268,15 +267,6 @@ export function HomeHero({ onNavigate, onOpenPlatformGuide }: HomeHeroProps) {
         </div>
       </section>
 
-      {/* Inline Ad Slot 1: Between Institutional Standards & Ecosystem Directory */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10">
-        <AdSenseSlot
-          slotId="7450953794"
-          format="horizontal"
-          label="fx_kelvin"
-        />
-      </div>
-
       {/* Asymmetric Bento Directory */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 space-y-8">
         <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -462,13 +452,6 @@ export function HomeHero({ onNavigate, onOpenPlatformGuide }: HomeHeroProps) {
           })}
         </StaggerGrid>
 
-        {/* Inline Ad Slot 2: Between Specialist Cards & Student Reviews */}
-        <AdSenseSlot
-          slotId="7450953794"
-          format="auto"
-          label="fx_kelvin"
-        />
-
         {/* Row 3: Full-Width Verified Student Outcomes Banner */}
         <ScrollReveal>
           <button
@@ -553,15 +536,6 @@ export function HomeHero({ onNavigate, onOpenPlatformGuide }: HomeHeroProps) {
           </StaggerGrid>
         </div>
       </section>
-
-      {/* Inline Ad Slot 3: Between Workflow Strip & Platform Setup Spotlight */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10">
-        <AdSenseSlot
-          slotId="7450953794"
-          format="horizontal"
-          label="fx_kelvin"
-        />
-      </div>
 
       {/* Platform & Broker Setup Spotlight with Visual Previews */}
       <section className="bg-white py-16">

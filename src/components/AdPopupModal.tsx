@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { X, Sparkles, ExternalLink, ShieldCheck } from 'lucide-react';
-import { AdSenseSlot } from './AdSenseSlot';
 import { XM_PARTNER_CONFIG, TRADINGVIEW_PARTNER_CONFIG } from '../data/platformGuides';
 
 const E8_REFERRAL_URL = 'https://e8markets.com/d/FX_KELVIN';
@@ -102,14 +101,6 @@ export function AdPopupModal() {
               <p className="text-sm text-slate-600 leading-relaxed">
                 {promo.desc}
               </p>
-            </div>
-
-            {/* AdSense Unit Integration */}
-            <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col items-center justify-center">
-              <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-2">
-                Advertisement
-              </span>
-              <AdSenseSlot slotId="7450953794" format="auto" label="fx_kelvin" />
             </div>
 
             {/* CTA Buttons */}
