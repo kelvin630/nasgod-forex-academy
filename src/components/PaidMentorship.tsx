@@ -22,6 +22,9 @@ import {
   SELAR_MENTORSHIP_URL,
 } from './SelarCheckoutModal';
 
+const WHATSAPP_MENTORSHIP_URL =
+  'https://wa.me/233594883189?text=Hello%20NASGOD%2C%20I%20am%20interested%20in%20NASGOD%20Mentorship';
+
 export function PaidMentorship() {
   const [selarModalOpen, setSelarModalOpen] = useState(false);
 
@@ -113,7 +116,7 @@ export function PaidMentorship() {
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#0077B6] shrink-0" />
-                <span>Direct Telegram &amp; WhatsApp priority Q&amp;A support</span>
+                <span>Direct WhatsApp priority Q&amp;A support</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#0077B6] shrink-0" />
@@ -233,7 +236,7 @@ export function PaidMentorship() {
                   <span className="font-mono text-xs font-bold text-[#0077B6]">STEP 03</span>
                   <h3 className="text-sm font-bold text-[#0A0A0A]">Schedule 1-on-1 Sessions</h3>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    Selar immediately delivers your receipt, and NASGOD contacts you personally on Telegram or WhatsApp within 24 hours to schedule your live classes.
+                    Selar immediately delivers your receipt, and NASGOD contacts you personally on WhatsApp within 24 hours to schedule your live classes.
                   </p>
                 </div>
               </StaggerItem>
@@ -298,31 +301,19 @@ export function PaidMentorship() {
               <h3>Questions Before Enrolling?</h3>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
-              If you have any questions about class scheduling, time zones, or payment methods, reach out directly to NASGOD on Telegram or WhatsApp.
+              If you have any questions about class scheduling, time zones, or payment methods, reach out directly to NASGOD on WhatsApp.
             </p>
-            <div className="space-y-2">
+            <div>
               <a
-                href="https://t.me/iamkelvinamissah"
+                href={WHATSAPP_MENTORSHIP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-bold text-[#0077B6] hover:underline"
+                className="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 hover:underline"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>Telegram: @iamkelvinamissah</span>
+                <span>Chat on WhatsApp</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
-              <div>
-                <a
-                  href="https://wa.me/233000000000?text=Hello%20Kelvin,%20I%20am%20interested%20in%20NASGOD%20Mentorship"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 hover:underline"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>WhatsApp: @fx_kelvinn</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
             </div>
           </ScrollReveal>
         </div>
