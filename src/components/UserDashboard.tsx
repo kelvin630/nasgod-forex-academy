@@ -471,7 +471,7 @@ export function UserDashboard({ onNavigate }: UserDashboardProps) {
                   : `All ${TOTAL_LESSONS_COUNT} lessons are done—pass any remaining compulsory module quizzes (${QUIZ_PASS_THRESHOLD}%+) to unlock your Play Certificate.`}{' '}
                 Advance Market Analysis &amp; Lessons (Module 6) is{' '}
                 <strong className="text-[#0A0A0A]">
-                  {hasAdvanceAccess ? 'Unlocked' : 'Locked ($300 USD)'}
+                  {hasAdvanceAccess ? 'Unlocked' : 'Locked ( USD)'}
                 </strong>
                 .
               </p>
@@ -491,7 +491,7 @@ export function UserDashboard({ onNavigate }: UserDashboardProps) {
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-[#0077B6] text-[#0077B6] hover:bg-[#0077B6]/5 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
                 >
                   <Lock className="w-3.5 h-3.5" />
-                  <span>Unlock Advance ($300)</span>
+                  <span>Unlock Advance</span>
                 </button>
               )}
             </div>
@@ -509,7 +509,7 @@ export function UserDashboard({ onNavigate }: UserDashboardProps) {
             </div>
             <h2 className="text-xl font-bold text-[#0A0A0A]">My Mentorship Receipts</h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              View, print, or email any verified $300 Advance Market Analysis &amp; 1-on-1 Mentorship slip.
+              View, print, or email any verified  Advance Market Analysis &amp; 1-on-1 Mentorship slip.
             </p>
           </div>
           <button
@@ -517,7 +517,7 @@ export function UserDashboard({ onNavigate }: UserDashboardProps) {
             onClick={() => onNavigate('mentorship')}
             className="px-4 py-2 bg-[#0A0A0A] hover:bg-[#0077B6] text-white text-xs font-semibold rounded-lg transition-colors self-start sm:self-center cursor-pointer"
           >
-            Unlock Advance &amp; 1-on-1 ($300)
+            Unlock Advance &amp; 1-on-1
           </button>
         </div>
 

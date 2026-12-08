@@ -91,10 +91,7 @@ export function PaidMentorship() {
           <div className="p-6 space-y-5">
             <div>
               <p className="text-xs font-semibold text-[#0077B6]">Advance Access + 1-on-1 Tuition</p>
-              <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-4xl font-extrabold font-mono tabular-nums text-[#0A0A0A]">$300</span>
-                <span className="text-xs text-slate-500 font-semibold">USD One-Time</span>
-              </div>
+              <p className="text-base font-bold text-[#0A0A0A] mt-1">Private 1-on-1 Enrollment</p>
             </div>
 
             <ul className="space-y-2 text-xs text-slate-700 border-t border-slate-200 pt-3">
@@ -132,7 +129,7 @@ export function PaidMentorship() {
                 className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 bg-[#0077B6] hover:bg-[#006298] text-white text-sm font-bold rounded-xl transition-all shadow-md hover:shadow-lg cursor-pointer no-underline"
               >
                 <ExternalLink className="w-4 h-4" />
-                <span>Proceed to Secured Payment ($300)</span>
+                <span>Proceed to Secured Payment</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
@@ -264,7 +261,7 @@ export function PaidMentorship() {
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-[#0077B6] hover:bg-[#00A8E8] text-white text-xs font-bold rounded-lg transition-colors no-underline"
               >
-                <span>Open Selar Payment Window ($300)</span>
+                <span>Open Selar Payment Window</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
 

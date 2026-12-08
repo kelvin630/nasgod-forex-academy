@@ -115,7 +115,7 @@ export function SelarCheckoutModal({
               <div className="flex items-center gap-2">
                 <span className="font-bold text-white">1-on-1 Mentorship &amp; Advance Lessons</span>
                 <span aria-hidden="true" className="text-slate-600">·</span>
-                <span className="font-mono font-bold text-[#00A8E8]">$300 USD</span>
+                <span className="font-mono font-bold text-[#00A8E8]"> USD</span>
                 <span aria-hidden="true" className="text-slate-600">·</span>
                 <span className="text-slate-400 hidden md:inline">Instant enrollment confirmation by Selar</span>
               </div>

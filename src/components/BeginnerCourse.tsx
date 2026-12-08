@@ -1197,7 +1197,7 @@ function LessonDiagram({
             transition={{ duration: 0.5, ease: EASE_EXPO }}
             className="origin-left h-6 w-24 bg-red-600 rounded flex items-center justify-center text-[11px] font-mono text-white font-bold"
           >
-            -1% ($100)
+            -1%
           </motion.div>
         </div>
         <div className="flex items-center gap-3">
@@ -1209,7 +1209,7 @@ function LessonDiagram({
             transition={{ duration: 0.7, delay: 0.12, ease: EASE_EXPO }}
             className="origin-left h-6 w-72 max-w-full bg-[#0077B6] rounded flex items-center justify-center text-[11px] font-mono text-white font-bold"
           >
-            +3% ($300) — 1:3 R:R
+            +3% — 1:3 R:R
           </motion.div>
         </div>
       </div>
@@ -1232,7 +1232,7 @@ function LessonDiagram({
 }
 
 export function BeginnerCourse({ initialLessonId, onNavigate }: BeginnerCourseProps) {
-  const { profile, bookings, completeLesson, recordQuizScore } = useAuth();
+  const { profile, bookings, completeLesson, recordQuizScore, firebaseUser, setAuthModalOpen } = useAuth();
 
   const allModules = [...COURSE_MODULES, ADVANCE_MODULE];
   const beginnerLessonIds = new Set(
@@ -1290,6 +1290,35 @@ export function BeginnerCourse({ initialLessonId, onNavigate }: BeginnerCoursePr
 
   const isLessonDone = profile.completedLessons.includes(activeLesson.id);
   const currentViewedModule = viewMode === 'lesson' ? activeModule : quizModule;
+
+  const isModuleLockedForGuest = !firebaseUser && Number(currentViewedModule?.moduleNumber ?? 1) > 1;
+  if (isModuleLockedForGuest) {
+    return (
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
+        <div className="bg-[#0A0A0A] text-white rounded-3xl p-8 sm:p-10 border border-slate-800 text-center space-y-5 shadow-xl">
+          <span className="inline-block px-3 py-1 rounded-full bg-[#0077B6]/20 border border-[#0077B6]/40 text-[#00A8E8] text-xs font-bold uppercase tracking-wider">
+            Free Account Required for Module 2+
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Sign Up Free to Continue Beyond Module 1
+          </h2>
+          <p className="text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
+            Module 1 is open to everyone. Create a free student account or sign in to unlock Module 2 and all remaining lessons, quizzes, and progress tracking.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => setAuthModalOpen(true)}
+              className="w-full sm:w-auto px-6 py-3 bg-[#0077B6] hover:bg-[#006298] text-white text-sm font-bold rounded-xl transition-colors cursor-pointer"
+            >
+              Sign Up / Sign In Free
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   const isSelectedLocked = Boolean(currentViewedModule.isAdvance) && !hasAdvanceAccess;
   const blockingQuizModule = getBlockingQuizModule(
     currentViewedModule.moduleNumber,
@@ -1435,7 +1464,7 @@ export function BeginnerCourse({ initialLessonId, onNavigate }: BeginnerCoursePr
                         </p>
                         {mod.isAdvance && (
                           <span className="text-[10px] font-mono font-bold text-[#0A0A0A]">
-                            {isAdvanceLocked ? '($300)' : '· Unlocked'}
+                            {isAdvanceLocked ? '' : '· Unlocked'}
                           </span>
                         )}
                         {!isAdvanceLocked && isQuizLockedMod && modBlockingQuiz && (
@@ -1504,7 +1533,7 @@ export function BeginnerCourse({ initialLessonId, onNavigate }: BeginnerCoursePr
                             </div>
                             <span className="font-mono text-[10px] opacity-75 shrink-0">
                               {isAdvanceLocked
-                                ? '$300'
+                                ? 'Included'
                                 : isQuizLockedMod
                                   ? 'Locked'
                                   : `${lesson.estimatedMinutes}m`}
@@ -1574,10 +1603,10 @@ export function BeginnerCourse({ initialLessonId, onNavigate }: BeginnerCoursePr
 
               <div className="space-y-3">
                 <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                  Unlock Advance Market Analysis & Institutional Lessons ($300)
+                  Unlock Advance Market Analysis & Institutional Lessons
                 </h2>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-                  The Beginner Course (Modules 1–5) is 100% free and awards your Play Certificate upon completion. To unlock Module 6 institutional lessons, advanced multi-timeframe analysis, and live 1-on-1 coaching with NASGOD, complete your one-time <strong className="text-white">$300 USD</strong> enrollment.
+                  The Beginner Course (Modules 1–5) is 100% free and awards your Play Certificate upon completion. To unlock Module 6 institutional lessons, advanced multi-timeframe analysis, and live 1-on-1 coaching with NASGOD, complete your one-time <strong className="text-white"> USD</strong> enrollment.
                 </p>
               </div>
 
@@ -1603,7 +1632,7 @@ export function BeginnerCourse({ initialLessonId, onNavigate }: BeginnerCoursePr
                   className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#0077B6] hover:bg-[#00A8E8] text-white text-sm font-bold rounded-lg transition-colors cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
-                  <span>Pay $300 to Unlock Advance Market Analysis & Lessons</span>
+                  <span>Unlock Advance Market Analysis & Lessons</span>
                 </button>
                 <button
                   type="button"

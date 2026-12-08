@@ -248,7 +248,7 @@ export function CourseCertificate({
         </div>
       </div>
 
-      {/* $300 Advance Market Analysis & Lessons Upgrade Prompt */}
+      {/*  Advance Market Analysis & Lessons Upgrade Prompt */}
       {!hasAdvanceAccess && onNavigate && (
         <div className="bg-[#0A0A0A] text-white rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 no-print">
           <div className="space-y-2 max-w-2xl">
@@ -257,10 +257,10 @@ export function CourseCertificate({
               <span>Next Level · Advance Market Analysis &amp; Lessons</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-extrabold">
-              Unlock Advance Market Analysis &amp; Institutional Lessons ($300)
+              Unlock Advance Market Analysis &amp; Institutional Lessons
             </h3>
             <p className="text-sm text-slate-300 leading-relaxed">
-              Your free Play Certificate confirms your foundation. To access Module 6 (Institutional Order Blocks, Breaker Blocks, Fair Value Gaps, Liquidity Sweeps) and live 1-on-1 coaching with NASGOD, upgrade for <strong className="text-white">$300 USD</strong>.
+              Your free Play Certificate confirms your foundation. To access Module 6 (Institutional Order Blocks, Breaker Blocks, Fair Value Gaps, Liquidity Sweeps) and live 1-on-1 coaching with NASGOD, upgrade for <strong className="text-white"> USD</strong>.
             </p>
           </div>
           <motion.button

@@ -398,7 +398,7 @@ export function HomeHero({ onNavigate, onOpenPlatformGuide }: HomeHeroProps) {
               num: '03',
               title: '1-on-1 Mentorship & Advance',
               desc: 'Unlock Module 6 institutional order-block lessons plus private live coaching with NASGOD with secured Selar payment.',
-              meta: '$300 USD · Instant Advance Access',
+              meta: ' USD · Instant Advance Access',
               icon: GraduationCap,
               cta: 'View Coaching Plan',
             },
