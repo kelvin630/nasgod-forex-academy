@@ -22,6 +22,12 @@ function DelayedAuthPrompt() {
   const { firebaseUser, authReady, setAuthModalOpen } = useAuth();
   const hasPromptedRef = useRef(false);
 
+  return null;
+}
+
+function AcademyApp() {
+  const [activeTab, setActiveTab] = useState<NavTab>('home');
+
   useEffect(() => {
     const validTabs: NavTab[] = [
       'home',
@@ -55,6 +61,9 @@ function DelayedAuthPrompt() {
       window.removeEventListener('hashchange', syncTabFromLocation);
     };
   }, []);
+
+  const [targetLessonId, setTargetLessonId] = useState<string | undefined>(undefined);
+  const [platformFocus, setPlatformFocus] = useState<'mt5-xm' | 'tradingview'>('mt5-xm');
 
   const syncHash = (tab: NavTab) => {
     if (typeof window === 'undefined') return;
