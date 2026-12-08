@@ -23,54 +23,56 @@ function DelayedAuthPrompt() {
   const hasPromptedRef = useRef(false);
 
   useEffect(() => {
-    if (!authReady || firebaseUser || hasPromptedRef.current) return;
+    const validTabs: NavTab[] = [
+      'home',
+      'dashboard',
+      'ai-analyser',
+      'beginner-course',
+      'platform-setup',
+      'mentorship',
+      'propfirm',
+      'calculator',
+      'reviews',
+      'contact',
+    ];
 
-    const timer = window.setTimeout(() => {
-      hasPromptedRef.current = true;
-      setAuthModalOpen(true);
-    }, 120000); // 2 minutes (120,000 ms)
-
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [authReady, firebaseUser, setAuthModalOpen]);
-
-  return null;
-}
-
-function AcademyApp() {
-  const [activeTab, setActiveTab] = useState<NavTab>('home');
-
-  useEffect(() => {
-    const validTabs = ['home', 'beginner', 'analyser', 'calculator', 'propfirm', 'mentorship', 'dashboard'];
-    const syncFromHash = () => {
-      const tab = window.location.hash.replace(/^#/, '').trim();
-      if (!tab) {
-        setActiveTab('home' as NavTab);
+    const syncTabFromLocation = () => {
+      const hashTab = window.location.hash.replace(/^#/, '').trim() as NavTab;
+      if (!hashTab) {
+        setActiveTab('home');
         return;
       }
-      if (validTabs.includes(tab)) {
-        setActiveTab(tab as NavTab);
+      if (validTabs.includes(hashTab)) {
+        setActiveTab(hashTab);
       }
     };
-    syncFromHash();
-    window.addEventListener('hashchange', syncFromHash);
-    return () => window.removeEventListener('hashchange', syncFromHash);
+
+    syncTabFromLocation();
+    window.addEventListener('popstate', syncTabFromLocation);
+    window.addEventListener('hashchange', syncTabFromLocation);
+    return () => {
+      window.removeEventListener('popstate', syncTabFromLocation);
+      window.removeEventListener('hashchange', syncTabFromLocation);
+    };
   }, []);
-const [targetLessonId, setTargetLessonId] = useState<string | undefined>(undefined);
-  const [platformFocus, setPlatformFocus] = useState<'mt5-xm' | 'tradingview'>('mt5-xm');
+
+  const syncHash = (tab: NavTab) => {
+    if (typeof window === 'undefined') return;
+    const nextHash = `#${tab}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState({ tab }, '', nextHash);
+    }
+  };
 
   const handleNavigate = (tab: NavTab, lessonId?: string) => {
-    if (typeof window !== 'undefined' && arguments.length > 0 && arguments[0]) {
-      const nextHash = `#${arguments[0]}`;
-      if (window.location.hash !== nextHash) window.history.pushState(null, '', nextHash);
-    }
+    syncHash(tab);
     setTargetLessonId(lessonId);
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleOpenPlatformGuide = (focus: 'mt5-xm' | 'tradingview') => {
+    syncHash('platform-setup');
     setPlatformFocus(focus);
     setActiveTab('platform-setup');
     window.scrollTo({ top: 0, behavior: 'smooth' });
