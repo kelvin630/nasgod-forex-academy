@@ -40,10 +40,26 @@ function DelayedAuthPrompt() {
 
 function AcademyApp() {
   const [activeTab, setActiveTab] = useState<NavTab>('home');
+
+  useEffect(() => {
+    const syncTabFromHash = () => {
+      const raw = window.location.hash.replace(/^#/, '');
+      if (raw) {
+        setActiveTab(raw as NavTab);
+      }
+    };
+    syncTabFromHash();
+    window.addEventListener('popstate', syncTabFromHash);
+    return () => window.removeEventListener('popstate', syncTabFromHash);
+  }, []);
   const [targetLessonId, setTargetLessonId] = useState<string | undefined>(undefined);
   const [platformFocus, setPlatformFocus] = useState<'mt5-xm' | 'tradingview'>('mt5-xm');
 
   const handleNavigate = (tab: NavTab, lessonId?: string) => {
+    if (typeof window !== 'undefined' && arguments.length > 0 && arguments[0]) {
+      const nextHash = `#${arguments[0]}`;
+      if (window.location.hash !== nextHash) window.history.pushState(null, '', nextHash);
+    }
     setTargetLessonId(lessonId);
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
