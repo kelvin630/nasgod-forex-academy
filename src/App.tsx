@@ -40,27 +40,24 @@ function DelayedAuthPrompt() {
 
 function AcademyApp() {
   const [activeTab, setActiveTab] = useState<NavTab>('home');
+
   useEffect(() => {
     const validTabs = ['home', 'beginner', 'analyser', 'calculator', 'propfirm', 'mentorship', 'dashboard'];
-    const syncTabFromHash = () => {
-      const raw = window.location.hash.replace(/^#/, '').trim();
-      if (!raw) {
+    const syncFromHash = () => {
+      const tab = window.location.hash.replace(/^#/, '').trim();
+      if (!tab) {
         setActiveTab('home' as NavTab);
         return;
       }
-      if (validTabs.includes(raw)) {
-        setActiveTab(raw as NavTab);
+      if (validTabs.includes(tab)) {
+        setActiveTab(tab as NavTab);
       }
     };
-    syncTabFromHash();
-    window.addEventListener('popstate', syncTabFromHash);
-    window.addEventListener('hashchange', syncTabFromHash);
-    return () => {
-      window.removeEventListener('popstate', syncTabFromHash);
-      window.removeEventListener('hashchange', syncTabFromHash);
-    };
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
   }, []);
-  const [targetLessonId, setTargetLessonId] = useState<string | undefined>(undefined);
+const [targetLessonId, setTargetLessonId] = useState<string | undefined>(undefined);
   const [platformFocus, setPlatformFocus] = useState<'mt5-xm' | 'tradingview'>('mt5-xm');
 
   const handleNavigate = (tab: NavTab, lessonId?: string) => {
