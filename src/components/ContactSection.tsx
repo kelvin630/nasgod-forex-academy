@@ -6,7 +6,7 @@ const WHATSAPP_CONTACT_URL =
   'https://wa.me/233594883189?text=Hello%20NASGOD%2C%20I%20am%20reaching%20out%20from%20NASGOD%20Forex%20Academy.';
 
 // Replace with your preferred public support email before submitting to AdSense
-const SUPPORT_EMAIL = 'iamkelvinamissah@gmail.com';
+const SUPPORT_EMAIL = 'nasgodforexacademy@gmail.com';
 
 export function ContactSection() {
   return (
