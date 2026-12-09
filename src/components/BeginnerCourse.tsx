@@ -1291,34 +1291,6 @@ export function BeginnerCourse({ initialLessonId, onNavigate }: BeginnerCoursePr
   const isLessonDone = profile.completedLessons.includes(activeLesson.id);
   const currentViewedModule = viewMode === 'lesson' ? activeModule : quizModule;
 
-  const isModuleLockedForGuest = !firebaseUser && Number(currentViewedModule?.moduleNumber ?? 1) > 1;
-  if (isModuleLockedForGuest) {
-    return (
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
-        <div className="bg-[#0A0A0A] text-white rounded-3xl p-8 sm:p-10 border border-slate-800 text-center space-y-5 shadow-xl">
-          <span className="inline-block px-3 py-1 rounded-full bg-[#0077B6]/20 border border-[#0077B6]/40 text-[#00A8E8] text-xs font-bold uppercase tracking-wider">
-            Free Account Required for Module 2+
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Sign Up Free to Continue Beyond Module 1
-          </h2>
-          <p className="text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
-            Module 1 is open to everyone. Create a free student account or sign in to unlock Module 2 and all remaining lessons, quizzes, and progress tracking.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => setAuthModalOpen(true)}
-              className="w-full sm:w-auto px-6 py-3 bg-[#0077B6] hover:bg-[#006298] text-white text-sm font-bold rounded-xl transition-colors cursor-pointer"
-            >
-              Sign Up / Sign In Free
-            </button>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
   const isSelectedLocked = Boolean(currentViewedModule.isAdvance) && !hasAdvanceAccess;
   const blockingQuizModule = getBlockingQuizModule(
     currentViewedModule.moduleNumber,

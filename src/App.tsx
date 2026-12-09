@@ -17,6 +17,7 @@ import { PlatformSetupSection } from './components/PlatformSetupSection';
 import { Footer } from './components/Footer';
 import { ScrollProgressBar, EASE_EXPO } from './components/MotionPrimitives';
 import { NavTab } from './types/academy';
+import { LegalPolicies, type LegalSectionId } from './components/LegalPolicies';
 
 function DelayedAuthPrompt() {
   const { firebaseUser, authReady, setAuthModalOpen } = useAuth();
@@ -39,7 +40,7 @@ function AcademyApp() {
       'propfirm',
       'calculator',
       'reviews',
-      'contact',
+      'contact', 'privacy', 'terms', 'disclaimer',
     ];
 
     const syncTabFromLocation = () => {
@@ -127,6 +128,9 @@ function AcademyApp() {
             {activeTab === 'calculator' && <CalculatorSection />}
             {activeTab === 'reviews' && <ReviewsSection />}
             {activeTab === 'contact' && <ContactSection />}
+            {(['privacy', 'terms', 'disclaimer'] as const).includes(activeTab as LegalSectionId) && (
+  <LegalPolicies initialSection={activeTab as LegalSectionId} />
+)}
           </motion.div>
         </AnimatePresence>
 

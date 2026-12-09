@@ -7,7 +7,7 @@ export type NavTab =
   | 'propfirm'
   | 'calculator'
   | 'reviews'
-  | 'contact'
+  | 'contact' | 'disclaimer' | 'terms' | 'privacy'
   | 'dashboard';
 
 export type UserRank =

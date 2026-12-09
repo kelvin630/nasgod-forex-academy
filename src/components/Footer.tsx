@@ -91,6 +91,45 @@ export function Footer({ onNavigate }: FooterProps) {
           </button>
         </ScrollReveal>
       </div>
+    
+        <div className="mt-6 pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
+          <span>© {new Date().getFullYear()} NASGOD Forex Academy. Educational & informational use only.</span>
+          <div className="flex flex-wrap gap-4">
+            <a
+              href="#privacy"
+              onClick={(e) => {
+                e.preventDefault();
+                window.location.hash = 'privacy';
+                window.dispatchEvent(new HashChangeEvent('hashchange'));
+              }}
+              className="hover:text-white underline underline-offset-4"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="#terms"
+              onClick={(e) => {
+                e.preventDefault();
+                window.location.hash = 'terms';
+                window.dispatchEvent(new HashChangeEvent('hashchange'));
+              }}
+              className="hover:text-white underline underline-offset-4"
+            >
+              Terms of Service
+            </a>
+            <a
+              href="#disclaimer"
+              onClick={(e) => {
+                e.preventDefault();
+                window.location.hash = 'disclaimer';
+                window.dispatchEvent(new HashChangeEvent('hashchange'));
+              }}
+              className="hover:text-white underline underline-offset-4"
+            >
+              Risk Disclaimer
+            </a>
+          </div>
+        </div>
     </footer>
   );
 }
