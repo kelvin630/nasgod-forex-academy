@@ -1,3 +1,4 @@
+import { SupportEmailLink } from './SupportEmailLink';
 import React, { useState } from 'react';
 import { ShieldCheck, FileText, AlertTriangle } from 'lucide-react';
 
@@ -76,6 +77,26 @@ export function LegalPolicies({ initialSection = 'privacy' }: LegalPoliciesProps
             Cloud Firestore, while some preferences or course progress may also be stored locally in your browser.
           </p>
           <h3 className="text-base font-semibold text-white">Advertising & Cookies (Google AdSense)</h3>
+          <p className="text-sm leading-relaxed text-neutral-300 mt-2">
+            Users may opt out of personalized advertising by visiting{' '}
+            <a
+              href="https://adssettings.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 underline underline-offset-4 hover:text-sky-300"
+            >
+              Google Ads Settings
+            </a>{' '}
+            or{' '}
+            <a
+              href="https://www.aboutads.info"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 underline underline-offset-4 hover:text-sky-300"
+            >
+              www.aboutads.info
+            </a>.
+          </p>
           <p>
             Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this
             website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to

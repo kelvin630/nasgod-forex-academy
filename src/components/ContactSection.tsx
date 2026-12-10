@@ -1,3 +1,4 @@
+import { SupportEmailLink } from './SupportEmailLink';
 import { motion } from 'motion/react';
 import { MessageCircle, Mail, BookOpen, ExternalLink, ShieldCheck, Headphones, Sparkles, Clock } from 'lucide-react';
 import { ScrollReveal } from './MotionPrimitives';
