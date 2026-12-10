@@ -8,4 +8,4 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
-Sitemap: https://nasgod-forex-academy.vercel.app/sitemap.xml
+Sitemap: https://www.nasgodforexacademy.page/sitemap.xml
