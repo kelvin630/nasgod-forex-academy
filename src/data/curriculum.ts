@@ -63,7 +63,7 @@ export const COURSE_MODULES: CourseModule[] = [
         title: 'Bid, Ask & Spread: The Car Dealer Comparison',
         summary: 'See how brokers quote two prices and why trading high-liquidity sessions keeps costs tiny.',
         realWorldAnalogy:
-          'Walk into a car dealership and the owner offers to sell you a car for $15,000 (Ask) but will only buy your identical car for $14,700 (Bid). That $300 gap is the dealer’s spread. Brokers do the same thing on a much smaller scale.',
+          'Walk into a car dealership and the owner offers to sell you a car for $15,000 (Ask) but will only buy your identical car for $14,700 (Bid). That $150 gap is the dealer’s spread. Brokers do the same thing on a much smaller scale.',
         content: [
           'Every trading platform shows two prices: the Bid (price you sell at) and the Ask (price you buy at). The tiny difference between them is called the Spread.',
           'During peak London and New York hours, millions of orders flood the market, making spreads razor-thin on pairs like EUR/USD and XAU/USD. During quiet late-night hours, spreads widen.',
@@ -475,10 +475,10 @@ export const COURSE_MODULES: CourseModule[] = [
       },
       {
         id: 'q4-2',
-        question: 'If you take 10 trades at 1:3 Risk-to-Reward ($100 risk / $300 reward) and win 4 while losing 6, what is your net profit?',
+        question: 'If you take 10 trades at 1:3 Risk-to-Reward ($100 risk / $150 reward) and win 4 while losing 6, what is your net profit?',
         options: ['-$200 loss', '$0 breakeven', '+$600 profit', '+$1,200 profit'],
         correctIndex: 2,
-        explanation: '4 wins × $300 = $1,200 minus 6 losses × $100 ($600) = +$600 net profit.',
+        explanation: '4 wins × $150 = $1,200 minus 6 losses × $100 ($600) = +$600 net profit.',
       },
       {
         id: 'q4-3',
@@ -725,7 +725,7 @@ export const ADVANCE_MODULE: CourseModule = {
   id: 'module-6-advance',
   moduleNumber: 6,
   title: 'Advance Market Analysis & Institutional Execution',
-  subtitle: 'Unlocked with the $300 Advance Mentorship & Analysis Program.',
+  subtitle: 'Unlocked with the $150 Advance Mentorship & Analysis Program.',
   isAdvance: true,
   lessons: [
     {

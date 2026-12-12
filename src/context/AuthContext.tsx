@@ -389,7 +389,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         preferredSchedule: bookingInput.preferredSchedule.trim().slice(0, 200),
         paymentMethod: bookingInput.paymentMethod,
         paymentDetailsSummary: bookingInput.paymentDetailsSummary.slice(0, 160),
-        amountUSD: 300,
+        amountUSD: 150,
         status: 'Verified',
         verifiedAt: bookingInput.verifiedAt || new Date().toISOString(),
       };
@@ -409,7 +409,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             preferredSchedule: sanitized.preferredSchedule,
             paymentMethod: sanitized.paymentMethod,
             paymentDetailsSummary: sanitized.paymentDetailsSummary,
-            amountUSD: 300,
+            amountUSD: 150,
             status: 'Verified',
             createdAt: serverTimestamp(),
           });

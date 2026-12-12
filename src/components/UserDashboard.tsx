@@ -525,7 +525,7 @@ export function UserDashboard({ onNavigate }: UserDashboardProps) {
           <div className="border border-dashed border-slate-200 rounded-xl p-8 text-center bg-[#F8FAFC]">
             <p className="text-sm font-semibold text-[#0A0A0A]">No mentorship receipts yet</p>
             <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
-              Once you complete enrollment in the $300 NASGOD Advance Market Analysis, Lessons &amp; 1-on-1 Class, your official verified slip appears here permanently and Module 6 unlocks.
+              Once you complete enrollment in the $150 NASGOD Advance Market Analysis, Lessons &amp; 1-on-1 Class, your official verified slip appears here permanently and Module 6 unlocks.
             </p>
           </div>
         ) : (

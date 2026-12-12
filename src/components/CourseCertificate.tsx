@@ -271,7 +271,7 @@ export function CourseCertificate({
             className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#0077B6] hover:bg-[#00A8E8] text-white text-sm font-bold rounded-lg transition-colors shrink-0 self-start lg:self-center cursor-pointer"
           >
             <Sparkles className="w-4 h-4" />
-            <span>Pay $300 for Advance Lessons</span>
+            <span>Pay $150 for Advance Lessons</span>
           </motion.button>
         </div>
       )}

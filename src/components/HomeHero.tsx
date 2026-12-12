@@ -225,7 +225,7 @@ export function HomeHero({ onNavigate, onOpenPlatformGuide }: HomeHeroProps) {
                       {
                         code: '03',
                         title: '1-on-1 Coaching',
-                        meta: '$300 · Advance Path',
+                        meta: '$150 · Advance Path',
                         tab: 'mentorship' as NavTab,
                       },
                     ].map((track) => (

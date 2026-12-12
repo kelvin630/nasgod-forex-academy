@@ -95,7 +95,7 @@ service cloud.firestore {
         data.preferredSchedule is string && data.preferredSchedule.size() >= 2 && data.preferredSchedule.size() <= 200 &&
         data.paymentMethod is string && data.paymentMethod in ['MOMO', 'Card'] &&
         data.paymentDetailsSummary is string && data.paymentDetailsSummary.size() >= 2 && data.paymentDetailsSummary.size() <= 160 &&
-        data.amountUSD is int && data.amountUSD in [300, 350] &&
+        data.amountUSD is int && data.amountUSD in [150, 350] &&
         data.status is string && data.status == 'Verified' &&
         data.createdAt is timestamp;
     }
@@ -116,18 +116,24 @@ service cloud.firestore {
 
     // --- Collection Rules ---
 
+    // 0. Connection health check probe
+    match /test/connection {
+      allow get: if true;
+    }
+
     // 1. Users (PII isolated to Owner or Admin)
     match /users/{userId} {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
       allow list: if isAdmin();
       allow create: if isValidId(userId) &&
-        isVerifiedUser() &&
         isOwner(userId) &&
         isValidUserProfile(incoming()) &&
         incoming().uid == request.auth.uid &&
+        incoming().rank == 'Rookie' &&
+        incoming().xpPoints == 0 &&
         incoming().createdAt == request.time;
       allow update: if isValidId(userId) &&
-        isVerifiedUser() &&
+        isSignedIn() &&
         isValidUserProfile(incoming()) && (
           isAdmin() || (
             isOwner(userId) &&

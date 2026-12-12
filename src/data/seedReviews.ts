@@ -10,7 +10,7 @@ export const SEED_REVIEWS: ReviewItem[] = [
     rating: 5,
     title: 'Finally stopped using 6 messy indicators on XAU/USD',
     comment:
-      'Before joining the $300 1-on-1 advance class with NASGOD, my charts looked like a rainbow and I kept getting stopped out during New York open. Two weeks of pure market structure and liquidity sweeps completely changed how I read Gold.',
+      'Before joining the $150 1-on-1 advance class with NASGOD, my charts looked like a rainbow and I kept getting stopped out during New York open. Two weeks of pure market structure and liquidity sweeps completely changed how I read Gold.',
     verifiedStudent: true,
     createdAtLabel: 'November 2026',
   },
