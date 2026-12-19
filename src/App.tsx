@@ -1,3 +1,4 @@
+import { ArticlesSection } from './components/ArticlesSection';
 import { useState, useEffect, useRef } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -136,6 +137,7 @@ function AcademyApp() {
 
       </main>
 
+      <ArticlesSection />
       <Footer onNavigate={(tab) => handleNavigate(tab)} />
       <AuthModal />
     </div>
