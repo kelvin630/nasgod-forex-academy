@@ -200,4 +200,199 @@ export const TRADING_ARTICLES: TradingArticle[] = [
       },
     ],
   },
+  {
+    slug: 'us100-nasdaq-100-breaker-block-strategy',
+    title: 'Breaker Blocks on US100 (NASDAQ 100): Turning Failed Zones Into Entries',
+    category: 'Price Action',
+    readTime: '7 min read',
+    publishedDate: '2027-01-01',
+    excerpt:
+      'Learn how to spot failed order blocks on US100 (NASDAQ 100) during the 15-minute London session, confirm liquidity sweeps, and enter clean breaker block retests.',
+    sections: [
+      {
+        heading: 'What Is a Breaker Block vs. a Standard Order Block?',
+        paragraphs: [
+          'A classic order block is the last opposing candle or tight consolidation cluster before an impulsive move. Traders enter on the assumption that price will respect that zone again. A breaker block forms when that assumption breaks: institutional displacement sweeps nearby liquidity and forces a full candle body close through the opposing order block, flipping its polarity.',
+          'In practical terms, a failed bullish demand block becomes a bearish breaker block once price closes decisively below it. A failed bearish supply block becomes a bullish breaker block once price closes decisively above it. Instead of fighting the breakout, you wait for price to pull back into the flipped zone and look for continuation.',
+        ],
+      },
+      {
+        heading: 'Spotting Valid Breaker Blocks on US100 (M15 Chart)',
+        paragraphs: [
+          'NASDAQ 100 (US100) punishes sloppy, overlapping ranges, so context matters more than pattern hunting. The cleanest breaker blocks sit at structural inflection points—right after a session high or low sweep on the 15-minute chart—rather than inside dead mid-range chop.',
+          'Check three structural boxes before marking a breaker: a clear liquidity grab beyond a prior swing pivot, a decisive candle body close invalidating the prior zone, and enough open space toward the next liquidity pool to justify at least a 1:2 risk-to-reward ratio.',
+        ],
+      },
+      {
+        heading: 'Step-by-Step Entry, Stop-Loss & Take-Profit Rules',
+        paragraphs: [
+          'Start with higher-timeframe bias on H4 and H1 so you know which side of the curve has momentum. During your active London session window, wait for the sweep and displacement close, then draw the breaker rectangle across the body of the failed opposing candle.',
+          'Enter on a limit order or M15 rejection candle inside the breaker retest, tuck your stop-loss cleanly beyond the swing extreme plus a spread cushion, and scale or target opposing highs/lows in the 1:2 to 1:2.5 range.',
+        ],
+      },
+      {
+        heading: 'Avoiding False Breaks During Low-Volume Chop',
+        paragraphs: [
+          'Not every wick through an order block deserves a trade. Thin overnight volume often prints jagged spikes that snap back without real order flow, leaving you trapped in a sideways box.',
+          'If price grinds through a zone with tiny overlapping candles or right before a major release, skip the setup. A real breaker block on US100 shows urgency on the break and disciplined reactions on the retest.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'asian-range-sweep-xauusd-london-open-guide',
+    title: 'Trading the Asian Range Sweep on XAU/USD (Gold) During London Open',
+    category: 'Trading Strategy',
+    readTime: '7 min read',
+    publishedDate: '2027-01-01',
+    excerpt:
+      'Map the 00:00 to 07:59 GMT Asian box on Gold (XAU/USD), filter London open fakeouts with M15 closes, and size risk for volatile spreads.',
+    sections: [
+      {
+        heading: 'Mapping the Asian Session High and Low (00:00-07:59 GMT)',
+        paragraphs: [
+          'Before London liquidity arrives, Gold (XAU/USD) frequently compresses inside a defined intraday box. Marking the highest high and lowest low between 00:00 and 07:59 GMT gives you an objective map of where early retail stops and breakout orders are resting.',
+          'Treat those boundary lines as liquidity magnets rather than automatic reversal triggers. Most of the time, the first move out of the Asian box tests whether real institutional volume agrees with the direction.',
+        ],
+      },
+      {
+        heading: 'The London Judas Swing: Fakeout vs. Real Breakout',
+        paragraphs: [
+          'Around the London open, a classic manipulation leg—often called a Judas swing—can punch above the Asian high, trigger breakout longs, and reverse sharply back into the range. Chasing the initial spike is one of the fastest ways to eat a full stop-loss.',
+          'Wait for confirmation: either a sweep followed by an M15 body close back inside the structure with a market-structure shift, or a clean retest of a broken level that holds without immediate rejection.',
+        ],
+      },
+      {
+        heading: 'Aligning With H4 Bias and Dollar Context',
+        paragraphs: [
+          'Gold rarely trends in isolation for long. Glance at your H4 structure and broad US Dollar pressure before committing to a counter-range fade after a sweep.',
+          'When a bearish Asian-high sweep aligns with H4 bearish order flow and a firm dollar, downside delivery toward opposing session lows tends to be faster and cleaner.',
+        ],
+      },
+      {
+        heading: 'Worked Volatility & Spread Buffer Example',
+        paragraphs: [
+          'XAU/USD spreads widen noticeably during rollover and brief liquidity pockets, so tight stop-losses right on top of a wick get tagged prematurely. Add a realistic spread buffer beyond the swept extreme and calculate your lot size from that true invalidation distance.',
+          'Keep per-trade risk fixed—such as 0.5% to 1%—and run the numbers in your lot calculator before entering on MetaTrader 5.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'prop-firm-breakeven-rules-buffer-management-25k',
+    title: 'Dynamic Buffer Management & Breakeven Rules for $25,000 Prop Firm Accounts',
+    category: 'Risk Management',
+    readTime: '7 min read',
+    publishedDate: '2027-01-01',
+    excerpt:
+      'Protect a $25,000 funded account against trailing drawdown floors with disciplined $125 risk sizing, 1:1.5 breakeven rules, and 40% consistency math.',
+    sections: [
+      {
+        heading: 'Why You Should Not Rush Risk After Passing a Challenge',
+        paragraphs: [
+          'Passing an evaluation proves you can hit a target under rules, but funded longevity depends on drawdown survival. Jumping straight to oversized lots on day one of a funded account turns one normal losing streak into a breach.',
+          'Prioritize building an equity buffer above your starting balance first. Once you have cushion between live equity and the drawdown floor, psychological pressure drops noticeably.',
+        ],
+      },
+      {
+        heading: 'The Math of $125 Risk (0.5%) on a $25,000 Account',
+        paragraphs: [
+          'Capping risk at $125 per trade (0.5% of $25,000) changes how a losing run feels. Even four consecutive losses equal $500—manageable inside a 6% dynamic drawdown structure—whereas risking 2% ($500 per trade) leaves almost no room for error.',
+          'Pair that fixed dollar risk with clean setups so a single 1:2 or 1:2.5 winner ($250 to $312.50) recovers multiple small setbacks without forcing revenge trades.',
+        ],
+      },
+      {
+        heading: 'The 1:1.5 Breakeven Rule: Protecting Capital Without Choking Winners',
+        paragraphs: [
+          'Moving a stop-loss to breakeven too early—on a tiny 0.3R tick—gets you clipped by normal noise before the trade expands. Moving to breakeven at 1:1.5R strikes a practical balance: the setup has already proven traction, and your downside is neutralized.',
+          'From there, let the remaining move work toward your structural target or trailing invalidation rather than micromanaging every M15 candle.',
+        ],
+      },
+      {
+        heading: 'Planning Steady Payout Cycles Under Consistency Rules',
+        paragraphs: [
+          'Many payout programs enforce a consistency cap—commonly around 40%—so no single outlier day accounts for most of your withdrawal cycle. Stacking steady base hits keeps your equity curve smooth and avoids last-minute over-leveraging just to meet a quota.',
+          'Track every withdrawal against your remaining drawdown buffer so payouts never pull your account dangerously close to liquidation.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'institutional-support-resistance-zones-vs-retail-lines',
+    title: 'Support & Resistance Zones That Actually Hold vs. Retail Trap Levels',
+    category: 'Price Action',
+    readTime: '6 min read',
+    publishedDate: '2027-01-01',
+    excerpt:
+      'Stop drawing razor-thin horizontal lines that get wicked out. Learn how to map fresh support and resistance zones and filter over-tested levels.',
+    sections: [
+      {
+        heading: 'Zones Over Single Lines: Why Exact Prices Fail',
+        paragraphs: [
+          'Price is continuous, not a single pixel. Drawing one thin line through a swing high ignores broker spread differences, execution slippage, and brief liquidity sweeps designed to clear obvious stops.',
+          'Mapping a zone from the candle body origin to the wick extreme reflects where real orders sit—and keeps you from misreading a normal sweep as a broken level.',
+        ],
+      },
+      {
+        heading: 'Identifying Unmitigated Fresh Zones vs. Over-Tested Levels',
+        paragraphs: [
+          'A fresh, unmitigated zone holds resting limit orders that have not yet been absorbed. Each subsequent tap eats into that liquidity pool, weakening the barrier until a breakout finally sticks.',
+          'When a level has already been tapped three or four times, treat it as a liquidity target to watch for a break-and-retest rather than an automatic bounce.',
+        ],
+      },
+      {
+        heading: 'Multi-Timeframe Alignment (H4 Key Levels to M15 Execution)',
+        paragraphs: [
+          'Anchor your major zones on H4 or H1 so you are trading with institutional context, then drop to M15 to time entries. Waiting for a rejection candle or structural shift inside the zone beats placing blind limit orders in nowhere land.',
+          'If a zone sits directly in front of an obvious opposing high with tight room, pass and wait for a cleaner imbalance.',
+        ],
+      },
+      {
+        heading: 'Pre-Trade Checklist Before Clicking Buy or Sell',
+        paragraphs: [
+          'Before executing, verify four quick checks: higher-timeframe bias, zone freshness, spread/news safety, and exact lot sizing for your stop distance.',
+          'A written checklist takes seconds and removes most of the impulsive clicks that quietly drain accounts.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'high-impact-news-filter-cpi-nfp-fomc-prop-firms',
+    title: 'High-Impact News Trading Filter: CPI, NFP & FOMC Rules for Funded Traders',
+    category: 'Prop Firms',
+    readTime: '6 min read',
+    publishedDate: '2027-01-01',
+    excerpt:
+      'Protect funded accounts and evaluation challenges from spread spikes and slippage around CPI, NFP, and FOMC releases with a simple timing filter.',
+    sections: [
+      {
+        heading: 'Why Spreads and Slippage Kill Stop-Losses During News',
+        paragraphs: [
+          'During red-folder releases like CPI, NFP, and FOMC, liquidity providers widen quotes and order books thin out in milliseconds. A stop-loss that looks safe on a calm chart can fill dozens of points worse than planned.',
+          'On strict prop-firm accounts, one slippage spike can turn a small planned loss into a daily or maximum drawdown breach.',
+        ],
+      },
+      {
+        heading: 'The 30-Minute Before / 15-Minute After Exclusion Window',
+        paragraphs: [
+          'A straightforward rule is to avoid opening new trades within 30 minutes before major releases and wait at least 15 minutes afterward for spreads and candle structure to normalize.',
+          'Also double-check your firm’s specific news-holding rules, since some evaluations restrict execution or profit counting around Tier-1 prints.',
+        ],
+      },
+      {
+        heading: 'How to Handle Open London Session Trades Before US Data',
+        paragraphs: [
+          'If you entered a clean London session trade earlier and US data is approaching, decide in advance: lock partial gains, move risk to a safe level only if structure supports it, or flatten the position.',
+          'Never leave an unhedged, oversized position sitting on the release timestamp out of hope.',
+        ],
+      },
+      {
+        heading: 'Daily Routine Using the Economic Calendar',
+        paragraphs: [
+          'Spend one minute every morning before opening TradingView flagging USD, EUR, and GBP high-impact events. Knowing the exact clock times keeps you calm when price pauses ahead of a print.',
+          'Missing one volatile spike is always cheaper than explaining a breached account.',
+        ],
+      },
+    ],
+  },
 ];
