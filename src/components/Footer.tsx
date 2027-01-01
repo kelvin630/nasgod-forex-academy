@@ -130,6 +130,14 @@ export function Footer({ onNavigate }: FooterProps) {
             </a>
           </div>
         </div>
+          <div className="mt-6 pt-4 border-t border-slate-800/40 flex flex-wrap items-center justify-center gap-6 text-sm">
+        <a href="/articles/" className="hover:text-[#00A8E8] transition-colors">
+          Trading Guides
+        </a>
+        <a href="/about.html" className="hover:text-[#00A8E8] transition-colors">
+          About NASGOD
+        </a>
+      </div>
     </footer>
   );
 }
